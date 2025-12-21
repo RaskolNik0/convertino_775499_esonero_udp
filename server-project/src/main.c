@@ -8,6 +8,7 @@
  */
 
 #if defined WIN32
+#define _WIN32_WINNT 0x0600
 #include <winsock2.h>
 #include <ws2tcpip.h>
 #else
@@ -130,11 +131,18 @@ int main(int argc, char *argv[]) {
 
 		string_lower(req.city);
 
+		for(int i=0; req.city[i] != '\0'; i++){
+			if(!isalpha(req.city[i]) && req.city[i] != ' '){
+				flag = -1;
+			}
+		}
+
 		for(int i=0; i<NUM_CITTA; i++){
 			if(strcmp(req.city, citta_ammesse[i]) == 0){
 				flag = 1;
 			}
 		}
+
 		//se flag == 1 allora posso verificare il tipo di richiesta, altrimenti la città non è valida
 
 		if(flag == 1){
@@ -165,8 +173,12 @@ int main(int argc, char *argv[]) {
 					response.type = '\0';
 					response.value = 0.0;
 			}
-		}else{
+		}else if(flag == 0){
 			response.status = 1;
+			response.type = '\0';
+			response.value = 0.0;
+		}else{
+			response.status = 2;
 			response.type = '\0';
 			response.value = 0.0;
 		}
