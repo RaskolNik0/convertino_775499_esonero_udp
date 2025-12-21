@@ -132,7 +132,7 @@ int main(int argc, char *argv[]) {
 		string_lower(req.city);
 
 		for(int i=0; req.city[i] != '\0'; i++){
-			if(!isalpha(req.city[i]) && req.city[i] != ' '){
+			if(!isalnum(req.city[i]) && req.city[i] != ' '){
 				flag = -1;
 			}
 		}
